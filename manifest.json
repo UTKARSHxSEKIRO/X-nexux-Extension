@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "X-Nexus Engine",
+  "version": "2.0",
+  "description": "Standalone custom extension loader and modular workspace.",
+  "permissions": [
+    "storage", "unlimitedStorage", "sidePanel", "tabs", "activeTab", 
+    "scripting", "downloads", "bookmarks", "history", "notifications"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open X-Nexus"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  }
+}

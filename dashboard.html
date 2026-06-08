@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>X-Nexus Dashboard</title>
+  <style>
+    body { margin: 0; padding: 40px; background-color: #0d1117; color: #c9d1d9; font-family: 'Segoe UI', Arial, sans-serif; }
+    h1 { margin-top: 0; font-size: 24px; text-align: center; color: #58a6ff; }
+    .control-row { display: flex; justify-content: center; margin-bottom: 20px; }
+    .btn { background-color: #238636; color: white; border: 1px solid #2ea043; padding: 10px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    .btn:hover { background-color: #2ea043; }
+    .compiler-panel { max-width: 830px; margin: 0 auto 30px auto; background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 20px; display: none; }
+    .section-title { margin-top: 0; color: #58a6ff; font-size: 16px; border-bottom: 1px solid #30363d; padding-bottom: 5px; }
+    .tray { min-height: 40px; border: 1px dashed #30363d; border-radius: 6px; padding: 10px; margin-bottom: 10px; background: #0d1117; }
+    .staged-file-item { display: flex; justify-content: space-between; background: #21262d; padding: 8px; border-radius: 4px; margin-top: 5px; border: 1px solid #30363d; }
+    .workspace { display: flex; gap: 30px; justify-content: center; margin-top: 20px; }
+    .column { flex: 1; max-width: 400px; background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 20px; min-height: 350px; }
+    .drop-zone { min-height: 300px; display: flex; flex-direction: column; gap: 10px; padding-bottom: 20px; }
+    .tile { background: #21262d; border: 1px solid #30363d; border-radius: 6px; padding: 15px; cursor: grab; font-weight: bold; }
+    .tile.dragging { opacity: 0.5; border-color: #58a6ff; }
+    .inventory-section { max-width: 830px; margin: 40px auto 0 auto; background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 20px; }
+    .inventory-item { display: flex; justify-content: space-between; align-items: center; background: #0d1117; border: 1px solid #30363d; padding: 12px; border-radius: 6px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>X-Nexus Module Dashboard</h1>
+  
+  <div class="control-row">
+    <button class="btn" id="compiler-toggle-btn">🛠️ Open Compiler Studio</button>
+  </div>
+
+  <div class="compiler-panel" id="compiler-panel">
+    <h3 class="section-title">1. Stage Local Files</h3>
+    <input type="file" id="compiler-file-picker" multiple style="display: none;">
+    <button class="btn" id="stage-files-btn" style="background:#21262d; border-color:#30363d;">📁 Browse Local Computer</button>
+
+    <h3 class="section-title" style="margin-top: 20px;">Or Fetch from GitHub</h3>
+    <div style="display:flex; gap:10px; margin-bottom:10px;">
+      <input type="text" id="gh-owner" placeholder="GitHub Owner (e.g., torvalds)" style="flex:1; padding:8px; background:#0d1117; color:white; border:1px solid #30363d; border-radius:4px;">
+      <input type="text" id="gh-repo" placeholder="Repository Name (e.g., linux)" style="flex:1; padding:8px; background:#0d1117; color:white; border:1px solid #30363d; border-radius:4px;">
+      <button class="btn" id="fetch-gh-btn" style="background:#21262d; border-color:#30363d;">🔍 Scan</button>
+    </div>
+    <div id="github-file-list" style="display:flex; flex-wrap:wrap; gap:5px;"></div>
+
+    <h3 class="section-title" style="margin-top: 20px;">2. Active Staging Area</h3>
+    <div id="tray-manifest" class="tray"><span style="color:#8b949e">Manifest (.json) - Required</span></div>
+    <div id="tray-html" class="tray"><span style="color:#8b949e">Layout (.html) - Required</span></div>
+    <div id="tray-css" class="tray"><span style="color:#8b949e">Styles (.css) - Optional</span></div>
+    <div id="tray-js" class="tray"><span style="color:#8b949e">Logic (.js) - Optional</span></div>
+    
+    <button class="btn" id="compiler-execute-btn" style="width:100%; margin-top:20px; padding:15px;">🚀 3. COMPILE AND INSTALL MODULE</button>
+  </div>
+
+  <div class="workspace">
+    <div class="column">
+      <h2 style="color:#da3637; margin-top:0;">Disabled Modules</h2>
+      <div class="drop-zone" id="disabled-zone"></div>
+    </div>
+    <div class="column">
+      <h2 style="color:#2ea043; margin-top:0;">Active in Workspace</h2>
+      <div class="drop-zone" id="enabled-zone"></div>
+    </div>
+  </div>
+
+  <div class="inventory-section">
+    <h3 class="section-title" style="margin-top:0;">Module Maintenance</h3>
+    <div id="unpacked-inventory-container"></div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
